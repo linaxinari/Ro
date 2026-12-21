@@ -14,11 +14,18 @@
   #card.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 
-<model-viewer id="AA0285"
+  <model-viewer
   src="AA0285.glb" ios-src="AA0285.usdz"
   ar ar-modes="webxr scene-viewer quick-look"
-  camera-controls autoplay repetitions="1">
-  <button slot="ar-button">View in your space</button>
+  camera-controls autoplay repetitions="1"
+  environment-image="neutral"
+  skybox-image="neutral"
+  exposure="1.2"
+  shadow-intensity="1.5"
+  shadow-softness="1"
+  tone-mapping="commerce"
+  camera-orbit="0deg 75deg auto"
+  field-of-view="30deg">
 </model-viewer>
 
 <div id="card">Happy birthday! Thinking of you 💐</div>
