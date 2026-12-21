@@ -14,8 +14,8 @@
   #card.show { opacity: 1; transform: translate(-50%, 0); }
 </style>
 
-<model-viewer id="bouquet"
-  src="bouquet.glb" ios-src="bouquet.usdz"
+<model-viewer id="AA0285"
+  src="AA0285.glb" ios-src="AA0285.usdz"
   ar ar-modes="webxr scene-viewer quick-look"
   camera-controls autoplay repetitions="1">
   <button slot="ar-button">View in your space</button>
