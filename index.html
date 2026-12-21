@@ -40,10 +40,18 @@
 
   <div id="card">Happy birthday! Thinking of you 💐</div>
 
-  <script>
-    document.getElementById('bouquet').addEventListener('finished', () => {
-      document.getElementById('card').classList.add('show');
-    });
-  </script>
+  
+    <script>
+  const viewer = document.getElementById('bouquet');
+  const card = document.getElementById('card');
+  const showCard = () => card.classList.add('show');
+
+  // Show when the animation finishes (if it has one)
+  viewer.addEventListener('finished', showCard);
+
+  // Backup: show a few seconds after the model loads
+  viewer.addEventListener('load', () => setTimeout(showCard, 5000));
+</script>
+
 </body>
 </html>
