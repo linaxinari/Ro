@@ -58,6 +58,14 @@ model-viewer {
 
   // Backup: show a few seconds after the model loads
   viewer.addEventListener('load', () => setTimeout(showCard, 5000));
+
+      document.getElementById('bouquet').addEventListener('load', (e) => {
+  const model = e.target.model;
+  for (const material of model.materials) {
+    const c = material.pbrMetallicRoughness.baseColorFactor;
+    material.setEmissiveFactor([c[0], c[1], c[2]]);
+  }
+});
 </script>
 
 </body>
