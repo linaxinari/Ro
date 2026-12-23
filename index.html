@@ -7,19 +7,38 @@
   <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer/dist/model-viewer.min.js"></script>
   <style>
     html, body {
-      margin: 0; height: 100%;
+      margin: 0; height: 100%; overflow: hidden;
       background: radial-gradient(circle at center, #222 0%, #000 70%);
     }
+
+    /* Soft light behind the flower */
+    #aura {
+      position: fixed; left: 50%; top: 50%;
+      width: 70vmin; height: 70vmin;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(190,110,255,.55) 0%, rgba(190,110,255,.25) 35%, rgba(190,110,255,0) 70%);
+      filter: blur(20px);
+      animation: pulse 3.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: .6; transform: translate(-50%, -50%) scale(.95); }
+      50%      { opacity: 1;  transform: translate(-50%, -50%) scale(1.1); }
+    }
+
     model-viewer {
+      position: relative;
       width: 100vw;
       height: 100vh;
       display: block;
       background: transparent;
       transform: scale(0.6);
-      filter: drop-shadow(0 0 12px rgba(190, 110, 255, 0.9))
-              drop-shadow(0 0 40px rgba(190, 110, 255, 0.6))
-              saturate(1.2) brightness(1.1);
+      filter: drop-shadow(0 0 6px rgba(220,160,255,1))
+              drop-shadow(0 0 20px rgba(190,110,255,.9))
+              drop-shadow(0 0 50px rgba(190,110,255,.7))
+              saturate(1.3) brightness(1.2);
     }
+
     #card {
       position: fixed; left: 50%; bottom: 8%; z-index: 10;
       transform: translate(-50%, 40px); opacity: 0;
@@ -32,14 +51,15 @@
   </style>
 </head>
 <body>
+  <div id="aura"></div>
+
   <model-viewer id="bouquet"
     src="AA0285.glb" ios-src="AA0285.usdz"
     ar ar-modes="webxr scene-viewer quick-look"
     camera-controls autoplay
     environment-image="neutral"
-    exposure="1.2"
-    shadow-intensity="1.5"
-    shadow-softness="1"
+    exposure="1.4"
+    shadow-intensity="0"
     tone-mapping="commerce"
     camera-orbit="0deg 75deg auto"
     field-of-view="30deg">
@@ -48,12 +68,10 @@
   <div id="card">Happy birthday! 💐</div>
 
   <script>
-    // Card appears 4 seconds after the page opens
     setTimeout(function () {
       document.getElementById('card').classList.add('show');
     }, 4000);
 
-    // Make the model's own colors glow
     document.getElementById('bouquet').addEventListener('load', function (e) {
       try {
         for (const material of e.target.model.materials) {
