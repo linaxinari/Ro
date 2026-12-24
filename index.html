@@ -72,11 +72,25 @@
   <audio id="music" src="leberch-piano-627002.mp3" loop preload="auto"></audio>
   
   <script>
-    setTimeout(function () {
-      document.getElementById('card').classList.add('show');
-    }, 12000);
+    const viewer = document.getElementById('bouquet');
+    const card = document.getElementById('card');
+    const music = document.getElementById('music');
+    const start = document.getElementById('start');
 
-    document.getElementById('bouquet').addEventListener('load', function (e) {
+    start.addEventListener('click', function () {
+      start.classList.add('hide');
+
+      music.volume = 0.7;
+      music.play().catch(function () {});
+
+      try { viewer.play(); } catch (err) {}
+
+      setTimeout(function () {
+        card.classList.add('show');
+      }, 12000);
+    });
+
+    viewer.addEventListener('load', function (e) {
       try {
         for (const material of e.target.model.materials) {
           const c = material.pbrMetallicRoughness.baseColorFactor;
