@@ -135,10 +135,26 @@
       g.strokeStyle = '#d2b896';            // outline
       g.strokeRect(x, y, w, h);
 
-      g.fillStyle = '#a855f7';              // purple wax seal
-      g.beginPath(); g.arc(cx, y + h * .62, h * .1, 0, Math.PI * 2); g.fill();
-      g.fillStyle = '#d8a8ff';
-      g.beginPath(); g.arc(cx - h * .025, y + h * .62 - h * .025, h * .04, 0, Math.PI * 2); g.fill();
+           // green wax seal with a flower stamp
+      const sx = cx, sy = y + h * .62, sr = h * .13;
+
+      g.fillStyle = '#2f8f4e';                         // green seal
+      g.beginPath(); g.arc(sx, sy, sr, 0, Math.PI * 2); g.fill();
+
+      g.strokeStyle = '#1f6b38';                       // pressed rim
+      g.lineWidth = Math.max(2, sr * .12);
+      g.beginPath(); g.arc(sx, sy, sr * .82, 0, Math.PI * 2); g.stroke();
+
+      g.fillStyle = '#ffd9ec';                         // five petals
+      for (let k = 0; k < 5; k++) {
+        const ang = k * (Math.PI * 2 / 5) - Math.PI / 2;
+        g.beginPath();
+        g.arc(sx + Math.cos(ang) * sr * .34, sy + Math.sin(ang) * sr * .34, sr * .26, 0, Math.PI * 2);
+        g.fill();
+      }
+
+      g.fillStyle = '#ffc94d';                         // flower center
+      g.beginPath(); g.arc(sx, sy, sr * .18, 0, Math.PI * 2); g.fill();
     }
 
     function build() {
