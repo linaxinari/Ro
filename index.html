@@ -32,7 +32,6 @@
       height: 100vh;
       display: block;
       background: transparent;
-      transform: scale(0.6);
       filter: drop-shadow(0 0 6px rgba(220,160,255,1))
               drop-shadow(0 0 20px rgba(190,110,255,.9))
               drop-shadow(0 0 50px rgba(190,110,255,.7))
@@ -40,14 +39,24 @@
     }
 
     #card {
-      position: fixed; left: 50%; bottom: 8%; z-index: 10;
+      position: fixed; left: 50%; bottom: 6%; z-index: 10;
       transform: translate(-50%, 40px); opacity: 0;
       background: #fff8f0; color: #333; padding: 20px 28px; border-radius: 14px;
       box-shadow: 0 8px 30px rgba(0,0,0,.25);
-      font-family: Georgia, serif; text-align: center; max-width: 80%;
+      font-family: Georgia, serif; text-align: center;
+      width: 80%; max-width: 420px; line-height: 1.5;
       transition: all .8s ease;
     }
     #card.show { opacity: 1; transform: translate(-50%, 0); }
+
+    #start {
+      position: fixed; inset: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: center;
+      background: #000; color: #fff;
+      font-family: Georgia, serif; font-size: 1.6rem; letter-spacing: .05em;
+      cursor: pointer; transition: opacity .8s ease;
+    }
+    #start.hide { opacity: 0; pointer-events: none; }
   </style>
 </head>
 <body>
@@ -56,21 +65,25 @@
   <model-viewer id="bouquet"
     src="AA0285.glb" ios-src="AA0285.usdz"
     ar ar-modes="webxr scene-viewer quick-look"
-    camera-controls autoplay
+    camera-controls
     environment-image="neutral"
     exposure="1.4"
     shadow-intensity="0"
     tone-mapping="commerce"
-    camera-orbit="0deg 75deg auto"
+    camera-orbit="0deg 75deg 220%"
+    min-camera-orbit="auto auto 120%"
+    max-camera-orbit="auto auto 500%"
     field-of-view="30deg">
   </model-viewer>
 
-  <div id="card">Ro, I'm so proud of all your accomplishments! 
-    You're doing so well and have faith that all your hard work will pay off in the end.  
+  <div id="card">Ro, I'm so proud of all your accomplishments!
+    You're doing so well and have faith that all your hard work will pay off in the end.
     I will always be here rooting for you 💐</div>
 
+  <div id="start">Tap to open 💐</div>
+
   <audio id="music" src="leberch-piano-627002.mp3" loop preload="auto"></audio>
-  
+
   <script>
     const viewer = document.getElementById('bouquet');
     const card = document.getElementById('card');
